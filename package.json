@@ -1,0 +1,22 @@
+{
+  "name": "open-abap-fpm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "open-abap-fpm",
+  "scripts": {
+    "test": "abaplint"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/open-abap/open-abap-fpm.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/open-abap/open-abap-fpm/issues"
+  },
+  "homepage": "https://github.com/open-abap/open-abap-fpm#readme",
+  "dependencies": {
+    "@abaplint/cli": "^2.120.149"
+  }
+}

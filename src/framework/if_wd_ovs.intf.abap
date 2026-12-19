@@ -1,0 +1,3 @@
+INTERFACE if_wd_ovs PUBLIC.
+ENDINTERFACE.
+
