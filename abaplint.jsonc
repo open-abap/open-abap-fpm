@@ -13,6 +13,11 @@
       "url": "https://github.com/open-abap/open-abap-wdy",
       "folder": "/deps-wdy",
       "files": "/src/**/*.*"
+    },
+    {
+      "url": "https://github.com/open-abap/open-abap-seo",
+      "folder": "/deps-seo",
+      "files": "/src/**/*.*"
     }
   ],
   "syntax": {
