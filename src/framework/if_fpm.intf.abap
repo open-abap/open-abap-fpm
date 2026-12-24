@@ -2,12 +2,13 @@ INTERFACE if_fpm PUBLIC.
 * Interface for accessing FPM functionality.
 * Members per sapdatasheet.org/abap/clas/if_fpm.html. Members whose types are
 * not available in open-abap are not provided (MO_ADAPTATION_MANAGER,
-* MO_CONF_COMP_USAGE, MO_MESSAGE_MANAGER, TY_S_EVENT_QUEUE_ENTRY,
-* TY_T_EVENT_QUEUE, DISPLAY_ERROR_PAGE, GET_NAVIGATE_TO, GET_NAVIGATION,
+* MO_CONF_COMP_USAGE, TY_S_EVENT_QUEUE_ENTRY,
+* TY_T_EVENT_QUEUE, GET_NAVIGATE_TO, GET_NAVIGATION,
 * GET_RUNTIME_INFO, READ_EVENT_QUEUE, REGISTER_ASYNCHRONOUS_EVENT,
 * SET_DIALOG_BUTTON_STATUS)
 
   DATA mo_app_parameter TYPE REF TO if_fpm_parameter.
+  DATA mo_message_manager TYPE REF TO if_fpm_message_manager.
   DATA mv_edit_mode_supported TYPE abap_bool.
   DATA mv_is_dialog_mode TYPE fpm_dialog_state.
 
@@ -19,6 +20,10 @@ INTERFACE if_fpm PUBLIC.
       iv_instance_id     TYPE fpm_instance_id.
 
   METHODS disable_commit.
+
+  METHODS display_error_page
+    IMPORTING
+      io_error_details TYPE REF TO if_fpm_error_details.
 
   METHODS get_instance_id
     IMPORTING

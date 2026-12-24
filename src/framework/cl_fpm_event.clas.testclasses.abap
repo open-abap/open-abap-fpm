@@ -49,6 +49,10 @@ CLASS ltcl_fpm_double IMPLEMENTATION.
     RETURN.
   ENDMETHOD.
 
+  METHOD if_fpm~display_error_page.
+    RETURN.
+  ENDMETHOD.
+
   METHOD if_fpm~get_instance_id.
     RETURN.
   ENDMETHOD.
