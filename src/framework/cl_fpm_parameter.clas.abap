@@ -1,11 +1,18 @@
 CLASS cl_fpm_parameter DEFINITION PUBLIC CREATE PUBLIC.
 * Property bag implementing IF_FPM_PARAMETER.
 * Storage layout per sapdatasheet.org/abap/clas/cl_fpm_parameter.html.
-* Not provided: CREATE_BY_LPPARAM, CREATE_BY_WDEVENT, TO_LPPARAM (their
-* parameter types APB_LPD_T_PARAMS and CL_WD_CUSTOM_EVENT are not available)
+* Not provided: CREATE_BY_WDEVENT, TO_LPPARAM (their parameter types
+* CL_WD_CUSTOM_EVENT and APB_LPD_T_PARAMS are not available)
 
   PUBLIC SECTION.
     INTERFACES if_fpm_parameter.
+
+* IT_PARAMETER is APB_LPD_T_PARAMS in SAP, rows with the fields KEY and VALUE
+    CLASS-METHODS create_by_lpparam
+      IMPORTING
+        it_parameter        TYPE ANY TABLE
+      RETURNING
+        VALUE(ro_parameter) TYPE REF TO if_fpm_parameter.
 
   PRIVATE SECTION.
     TYPES:
@@ -19,6 +26,25 @@ CLASS cl_fpm_parameter DEFINITION PUBLIC CREATE PUBLIC.
 ENDCLASS.
 
 CLASS cl_fpm_parameter IMPLEMENTATION.
+
+  METHOD create_by_lpparam.
+    DATA lv_key TYPE string.
+    FIELD-SYMBOLS <ls_parameter> TYPE any.
+    FIELD-SYMBOLS <lg_key> TYPE any.
+    FIELD-SYMBOLS <lg_value> TYPE any.
+
+    CREATE OBJECT ro_parameter TYPE cl_fpm_parameter.
+    LOOP AT it_parameter ASSIGNING <ls_parameter>.
+      ASSIGN COMPONENT 'KEY' OF STRUCTURE <ls_parameter> TO <lg_key>.
+      ASSERT sy-subrc = 0.
+      ASSIGN COMPONENT 'VALUE' OF STRUCTURE <ls_parameter> TO <lg_value>.
+      ASSERT sy-subrc = 0.
+      lv_key = <lg_key>.
+      ro_parameter->set_value(
+        iv_key   = lv_key
+        iv_value = <lg_value> ).
+    ENDLOOP.
+  ENDMETHOD.
 
   METHOD if_fpm_parameter~delete_value.
     DELETE TABLE mt_parameter WITH TABLE KEY key = iv_key.
